@@ -6,6 +6,12 @@ LOG_MODULE_REGISTER(demo, LOG_LEVEL_DBG);
 
 #define STACK_SIZE 1024
 
+/* Fix
+Observation: Cooperative thread starts first and runs uniterrupted until it yields.
+Higher-priority threads can preempt lower-priority threads, 
+explaining why HIGH steps appear frequently before MED and LOW updates.
+*/
+
 #define PRIO_LOW 7
 #define PRIO_MED 5
 #define PRIO_HIGH 3
