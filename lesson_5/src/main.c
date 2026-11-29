@@ -6,7 +6,7 @@
 #include <zephyr/logging/log_ctrl.h>
 #include <zephyr/sys/reboot.h>
 
-LOG_MODULE_REGISTER(demo, LOG_LEVEL_DBG);
+LOG_MODULE_REGISTER(lesson_5, LOG_LEVEL_DBG);
 
 #define STACK_SIZE       2048
 #define SENSOR_COUNT       32
@@ -15,10 +15,20 @@ LOG_MODULE_REGISTER(demo, LOG_LEVEL_DBG);
 
 #define HEALTH_PERIOD_MS   100
 #define QUEUE_WARN_PERCENT  75
+#define CONSUMER_WDT_MS     1000
+#define CONSUMER_WAIT_MS     500
+#define CONSUMER_STALL_MS   1500
+
+/*
+ * CONSUMER_WAIT_MS stays below CONSUMER_WDT_MS so idle waiting (no
+ * publish yet) is fed, not mistaken for a stall. CONSUMER_STALL_MS stays
+ * above it so the injected stall below reliably trips the watchdog.
+ */
 
 /* ===================================================================*/
 /*  consumer watchdog callback                                                 */
 /* ===================================================================*/
+/* Runs from task_wdt's own context, triggered by the missed deadline below. */
 static void consumer_wdt_cb(int channel_id, void *user_data)
 {
     LOG_ERR("[WDT] channel=%d stuck, rebooting", channel_id);
@@ -124,7 +134,7 @@ static void consumer_thread_fn(void *p1, void *p2, void *p3)
 {
     ARG_UNUSED(p1); ARG_UNUSED(p2); ARG_UNUSED(p3);
 
-    int wdt_id = task_wdt_add(1000, consumer_wdt_cb, NULL);
+    int wdt_id = task_wdt_add(CONSUMER_WDT_MS, consumer_wdt_cb, NULL);
     k_thread_name_set(k_current_get(), "consumer");
 
     const struct zbus_channel *chan;
@@ -137,10 +147,12 @@ static void consumer_thread_fn(void *p1, void *p2, void *p3)
          * Message subscribers receive a copy of the published message.
          * The slow logger will not reread the latest channel value.
          */
-        int ret = zbus_sub_wait(&consumer_sub, &chan, K_MSEC(1500));
+        int ret = zbus_sub_wait(&consumer_sub, &chan, K_MSEC(CONSUMER_WAIT_MS));
         if (ret != 0) {
-            LOG_WRN("[CONSUMER-MSG] timeout ret=%d", ret);
-            break;
+            /* Idle wait, not a stall (CONSUMER_WAIT_MS < CONSUMER_WDT_MS) - feed it. */
+            task_wdt_feed(wdt_id);
+            LOG_WRN("[CONSUMER-MSG] idle wait timeout ret=%d", ret);
+            continue;
         }
 
         ret = zbus_chan_read(chan, &msg, K_MSEC(100));
@@ -157,10 +169,16 @@ static void consumer_thread_fn(void *p1, void *p2, void *p3)
                 msg.temperature_mc,
                 k_uptime_get_32() - msg.timestamp_ms);
 
-        /* Demonstrate stuck thread after receiving 10 messages */
-        // if (received == 30) {
-        //     k_sleep(K_FOREVER);
-        // }
+        /*
+         * Deliberate stall after 20 messages, exceeding CONSUMER_WDT_MS.
+         * task_wdt fires consumer_wdt_cb (and reboots) mid-sleep, so the
+         * feed below is never reached. Meanwhile the publisher keeps
+         * going, filling consumer_sub's queue - see the [HEALTH] warning.
+         */
+        if (received == 20) {
+            LOG_WRN("[CONSUMER-MSG] deliberate stall for %d ms", CONSUMER_STALL_MS);
+            k_msleep(CONSUMER_STALL_MS);
+        }
 
         task_wdt_feed(wdt_id);
 
