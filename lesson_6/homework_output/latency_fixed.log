@@ -1,0 +1,49 @@
+[8D[J[00:00:01.155,000] [0m<inf> homework: Skipped 2 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:01.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=2 (latency=3513 us)[0m
+[1;32muart:~$ [m[8D[J[00:00:02.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:02.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=6 (latency=3458 us)[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:00:03.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:03.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=10 (latency=3460 us)[0m
+[1;32muart:~$ [m[8D[J[00:00:04.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:04.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=14 (latency=3459 us)[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:00:05.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:05.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=18 (latency=3510 us)[0m
+[1;32muart:~$ [m[8D[J[00:00:06.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:06.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=22 (latency=3466 us)[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:00:07.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:07.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=26 (latency=3458 us)[0m
+[1;32muart:~$ [m[8D[J[00:00:08.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:08.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=30 (latency=3458 us)[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:00:09.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:09.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=34 (latency=3458 us)[0m
+[1;32muart:~$ [m[8D[J[00:00:10.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:10.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=38 (latency=3459 us)[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:00:11.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:11.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=42 (latency=3469 us)[0m
+[1;32muart:~$ [m[8D[J[00:00:12.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:12.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=46 (latency=3469 us)[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:00:13.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:13.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=50 (latency=3467 us)[0m
+[1;32muart:~$ [m[8D[J[00:00:14.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:14.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=54 (latency=3462 us)[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:00:15.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:15.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=58 (latency=3469 us)[0m
+[1;32muart:~$ [m[8D[J[00:00:16.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:16.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=62 (latency=3467 us)[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:00:17.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:17.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=66 (latency=3467 us)[0m
+[1;32muart:~$ [m[8D[J[00:00:18.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:18.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=70 (latency=3473 us)[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:00:19.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:19.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=74 (latency=3473 us)[0m
+[1;32muart:~$ [m[8D[J[00:00:20.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:20.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=78 (latency=3472 us)[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:00:21.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:21.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=82 (latency=3473 us)[0m
+[1;32muart:~$ [m[8D[J[00:00:22.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:22.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=86 (latency=3472 us)[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m[8D[J[00:00:23.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:23.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=90 (latency=3474 us)[0m
+[1;32muart:~$ [m[8D[J[00:00:24.155,000] [0m<inf> homework: Skipped 3 messages[0m
+[1;32muart:~$ [m[8D[J[00:00:24.155,000] [0m<inf> homework: [CONTROL] deadline met for seq=94 (latency=3472 us)[0m
+[1;32muart:~$ [m[8D[J[1;32muart:~$ [m

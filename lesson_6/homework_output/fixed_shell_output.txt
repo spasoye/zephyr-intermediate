@@ -1,0 +1,27 @@
+uart:~$ kernel thread list
+Scheduler: 1637 since last call
+Threads:
+ 0x3fc95910 maintenance
+        options: 0x0, priority: 7 timeout: 0
+        state: pending, entry: 0x4200091c
+        stack size 2048, unused 1520, usage 528 / 2048 (25 %)
+
+ 0x3fc959b0 control
+        options: 0x0, priority: 4 timeout: 0
+        state: pending, entry: 0x42000938
+        stack size 2048, unused 1488, usage 560 / 2048 (27 %)
+
+*0x3fc95b48 shell_uart
+        options: 0x0, priority: 14 timeout: -9223372036854775808
+        state: queued, entry: 0x4200598c
+        stack size 2048, unused 176, usage 1872 / 2048 (91 %)
+
+ 0x3fc95a60 logging
+        options: 0x0, priority: 14 timeout: 0
+        state: pending, entry: 0x40378fd4
+        stack size 1024, unused 480, usage 544 / 1024 (53 %)
+
+ 0x3fc95cc0 idle
+        options: 0x1, priority: 15 timeout: 0
+        state: , entry: 0x40376acc
+        stack size 1024, unused 576, usage 448 / 1024 (43 %)

@@ -1,0 +1,54 @@
+# Excerpt from trace_original/decoded.txt (lines 56-78), buggy priorities
+# (CONTROL_PRIORITY=7, MAINTENANCE_PRIORITY=4 - see homework_output/original_state.txt)
+#
+# seq=2: timer fires, both control and maintenance become ready at the
+# same instant, but maintenance (higher scheduling priority: 4 < 7) is
+# switched in first and busy-waits 45ms. control only gets switched in
+# and dequeues (msgq_get_exit) ~48ms after the timer fired, 50811us
+# total latency (control_done arg1) - a direct deadline miss vs the
+# 10000us (10ms) guarantee.
+#
+[01:00:00.487537216] (+?.?????????) 0 idle:
+[01:00:00.651905970] (+0.164368754) 0 timer_expiry_enter: { id = 1070141280 }
+[01:00:00.652046720] (+0.000140750) 0 msgq_put_enter: { id = 1070141384, timeout = 0 }
+[01:00:00.652240891] (+0.000194171) 0 thread_sched_ready: { thread_id = 1070160304, name = "control" }
+[01:00:00.652719270] (+0.000478379) 0 msgq_put_exit: { id = 1070141384, timeout = 0, ret = 0 }
+[01:00:00.652976275] (+0.000257005) 0 semaphore_give_enter: { id = 1070141448 }
+[01:00:00.653116737] (+0.000140462) 0 thread_sched_ready: { thread_id = 1070160144, name = "maintenance" }
+[01:00:00.653588591] (+0.000471854) 0 semaphore_give_exit: { id = 1070141448 }
+[01:00:00.653738295] (+0.000149704) 0 named_event: { name = "control_event", arg0 = 0, arg1 = 0 }  <--------
+[01:00:00.654211745] (+0.000473450) 0 timer_expiry_exit: { id = 1070141280 }
+[01:00:00.654352704] (+0.000140959) 0 thread_switched_out: { thread_id = 1070161088, name = "idle" }
+[01:00:00.654835100] (+0.000482396) 0 thread_switched_in: { thread_id = 1070160144, name = "maintenance" }
+[01:00:00.655254250] (+0.000419150) 0 semaphore_take_exit: { id = 1070141448, timeout = 4294967196, ret = 0 }
+[01:00:00.655559858] (+0.000305608) 0 thread_busy_wait_enter: { usec_to_wait = 45000 }
+[01:00:00.700699083] (+0.045139225) 0 thread_busy_wait_exit: { usec_to_wait = 45000 }
+[01:00:00.700831245] (+0.000132162) 0 semaphore_take_enter: { id = 1070141448, timeout = 4294967196 }
+[01:00:00.701031512] (+0.000200267) 0 semaphore_take_blocking: { id = 1070141448, timeout = 4294967196 }
+[01:00:00.701231670] (+0.000200158) 0 thread_sched_pend: { thread_id = 1070160144, name = "maintenance" }
+[01:00:00.701700766] (+0.000469096) 0 thread_switched_out: { thread_id = 1070160144, name = "maintenance" }
+[01:00:00.702133354] (+0.000432588) 0 thread_switched_in: { thread_id = 1070160304, name = "control" }
+[01:00:00.702603820] (+0.000470466) 0 msgq_get_exit: { id = 1070141384, timeout = 4294967196, ret = 0 }
+[01:00:00.702875204] (+0.000271384) 0 named_event: { name = "control_done", arg0 = 0, arg1 = 50822 }   <--------
+
+# Excerpt from trace_fixed/decoded.txt (lines 56-78), fixed priorities
+# seq=2: timer fires, both control and maintenance become ready at the
+# same instant, but control (higher scheduling priority: 4 < 7) is
+# switched in first and dequeues (msgq_get_exit) ~0.4ms after the timer fired, 408us total latency (control_done arg1) - well
+# within the 10000us (10ms) guarantee.
+
+[01:00:00.484624354] (+?.?????????) 0 idle:
+[01:00:00.651905970] (+0.167281616) 0 timer_expiry_enter: { id = 1070141280 }
+[01:00:00.652040283] (+0.000134313) 0 msgq_put_enter: { id = 1070141384, timeout = 0 }
+[01:00:00.652231879] (+0.000191596) 0 thread_sched_ready: { thread_id = 1070160304, name = "control" }
+[01:00:00.652706383] (+0.000474504) 0 msgq_put_exit: { id = 1070141384, timeout = 0, ret = 0 }
+[01:00:00.652964650] (+0.000258267) 0 semaphore_give_enter: { id = 1070141448 }
+[01:00:00.653106400] (+0.000141750) 0 thread_sched_ready: { thread_id = 1070160144, name = "maintenance" }
+[01:00:00.653576945] (+0.000470545) 0 semaphore_give_exit: { id = 1070141448 }
+[01:00:00.653724058] (+0.000147113) 0 named_event: { name = "control_event", arg0 = 0, arg1 = 0 }
+[01:00:00.654201370] (+0.000477312) 0 timer_expiry_exit: { id = 1070141280 }
+[01:00:00.654342329] (+0.000140959) 0 thread_switched_out: { thread_id = 1070161088, name = "idle" }
+[01:00:00.654820287] (+0.000477958) 0 thread_switched_in: { thread_id = 1070160304, name = "control" }
+[01:00:00.655244770] (+0.000424483) 0 msgq_get_exit: { id = 1070141384, timeout = 4294967196, ret = 0 }
+[01:00:00.655559279] (+0.000314509) 0 named_event: { name = "control_done", arg0 = 0, arg1 = 3512 }
+[01:00:00.656026241] (+0.000466962) 0 msgq_get_enter: { id = 1070141384, timeout = 4294967196 }
