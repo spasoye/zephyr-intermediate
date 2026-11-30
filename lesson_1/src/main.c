@@ -6,11 +6,15 @@ LOG_MODULE_REGISTER(demo, LOG_LEVEL_DBG);
 
 #define STACK_SIZE 1024
 
-/* Fix
-Observation: Cooperative thread starts first and runs uniterrupted until it yields.
-Higher-priority threads can preempt lower-priority threads, 
-explaining why HIGH steps appear frequently before MED and LOW updates.
-*/
+/*
+ * Observation: the COOP thread starts first and runs uninterrupted until
+ * it yields - nothing of equal or higher priority exists to preempt it.
+ *
+ * HIGH logs more often than MED/LOW because of its shorter k_msleep
+ * (100 vs 200/300 ms), not because of its higher priority. Priority only
+ * decides which ready thread runs first when more than one of them wakes
+ * up at the same instant; it doesn't change how often each one logs.
+ */
 
 #define PRIO_LOW 7
 #define PRIO_MED 5
@@ -24,6 +28,9 @@ void t_coop_fn(void *p1, void *p2, void *p3){
         LOG_INF("[COOP] Step %d, time %d", i, k_uptime_get_32());                     
     }
     LOG_INF("[COOP] Yielding the COOP thread");
+    /* k_yield() only lets other threads of the same or higher priority runs. 
+    High, med and low priority threads are lower priority than the COOP thread so this yield does not affect them.
+    They start running only after the t_coop_fn returns. */
     k_yield();
     LOG_INF("[COOP] Done");
 }
